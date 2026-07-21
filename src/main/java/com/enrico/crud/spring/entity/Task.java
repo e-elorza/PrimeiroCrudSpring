@@ -12,7 +12,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @JsonPropertyOrder({"id", "title", "description"})
 public class Task {
-    private long id;
+    private Long id;
     private String title;
     private String description;
 }

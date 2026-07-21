@@ -11,7 +11,7 @@ import java.util.Optional;
 public class CrudController {
 
 
-    private CrudService crudService;
+    private final CrudService crudService;
 
     public CrudController(CrudService crudService){
         this.crudService = crudService;
@@ -28,17 +28,17 @@ public class CrudController {
     }
 
     @GetMapping("/tasks/{id}")
-    public Optional<Task> getTaskById(@PathVariable long id){
+    public Optional<Task> getTaskById(@PathVariable Long id) throws Exception {
         return crudService.getTaskById(id);
     }
 
     @PutMapping("/tasks/{id}")
-    public void updateTask(@PathVariable long id, @RequestBody Task task){
+    public void updateTask(@PathVariable Long id, @RequestBody Task task){
         crudService.updateTask(id, task);
     }
 
     @DeleteMapping("/tasks/{id}")
-    public void deleteTask(@PathVariable long id){
+    public void deleteTask(@PathVariable Long id){
         crudService.deleteTask(id);
     }
 }

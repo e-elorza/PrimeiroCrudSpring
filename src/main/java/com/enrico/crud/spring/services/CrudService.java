@@ -27,13 +27,16 @@ public class CrudService {
     }
 
 
-    public Optional<Task> getTaskById( long id){
+    public Optional<Task> getTaskById(Long id) throws Exception {
+        if (id == null){
+            throw new Exception("Id cant be NULL.");
+        }
         return taskList.stream()
                 .filter(task -> task.getId() == id)
                 .findFirst();
     }
 
-    public void updateTask(long id, Task task){
+    public void updateTask(Long id, Task task){
         for (Task oldTask : taskList){
             if (oldTask.getId() == id){
                 oldTask.setTitle(task.getTitle());
@@ -42,7 +45,7 @@ public class CrudService {
         }
     }
 
-    public void deleteTask( long id){
+    public void deleteTask(Long id){
         taskList.removeIf(task -> task.getId() == id);
     }
 }
