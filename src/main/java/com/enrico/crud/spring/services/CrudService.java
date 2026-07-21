@@ -6,15 +6,18 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class CrudService {
 
 
-    private List<Task> taskList = new ArrayList<>();
+    private final List<Task> taskList = new ArrayList<>();
+    private final AtomicLong idGenerator = new AtomicLong();
 
 
     public void addTask(Task task){
+        task.setId(idGenerator.incrementAndGet());
         taskList.add(task);
     }
 
