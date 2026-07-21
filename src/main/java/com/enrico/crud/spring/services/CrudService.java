@@ -1,11 +1,11 @@
 package com.enrico.crud.spring.services;
 
 import com.enrico.crud.spring.entity.Task;
+import com.enrico.crud.spring.exception.TaskNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Service
@@ -27,13 +27,14 @@ public class CrudService {
     }
 
 
-    public Optional<Task> getTaskById(Long id) throws Exception {
+    public Task getTaskById(Long id) {
         if (id == null){
-            throw new Exception("Id cant be NULL.");
+            throw new IllegalArgumentException("Id cant be NULL.");
         }
         return taskList.stream()
                 .filter(task -> task.getId() == id)
-                .findFirst();
+                .findFirst()
+                .orElseThrow(() -> new TaskNotFoundException(id));
     }
 
     public void updateTask(Long id, Task task){

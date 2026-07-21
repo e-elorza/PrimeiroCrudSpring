@@ -2,7 +2,6 @@ package com.enrico.crud.spring.controller;
 
 import com.enrico.crud.spring.entity.Task;
 import com.enrico.crud.spring.services.CrudService;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,14 +27,8 @@ public class CrudController {
     }
 
     @GetMapping("/tasks/{id}")
-    public ResponseEntity<Task> getTaskById(@PathVariable Long id) {
-        try {
-            return crudService.getTaskById(id)
-                    .map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.notFound().build());
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().build();
-        }
+    public Task getTaskById(@PathVariable Long id) {
+        return crudService.getTaskById(id);
     }
 
     @PutMapping("/tasks/{id}")
