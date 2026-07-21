@@ -1,26 +1,25 @@
 package com.enrico.crud.spring.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.util.concurrent.atomic.AtomicLong;
 
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Entity
+
 public class Task {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private static final AtomicLong contador = new AtomicLong(0);
     private long id;
-
     private String title;
     private String description;
+
+    public Task(long id, String title, String description) {
+        this.id = contador.incrementAndGet();
+        this.title = title;
+        this.description = description;
+    }
 }
