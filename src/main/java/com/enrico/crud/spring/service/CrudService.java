@@ -38,15 +38,26 @@ public class CrudService {
     }
 
     public void updateTask(Long id, Task task){
-        for (Task oldTask : taskList){
-            if (oldTask.getId() == id){
-                oldTask.setTitle(task.getTitle());
-                oldTask.setDescription(task.getDescription());
-            }
+        if (id == null){
+            throw new IllegalArgumentException("Id cant be NULL.");
         }
+        Task oldTask = taskList.stream()
+                .filter(t -> t.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new TaskNotFoundException(id));
+
+        oldTask.setTitle(task.getTitle());
+        oldTask.setDescription(task.getDescription());
     }
 
     public void deleteTask(Long id){
-        taskList.removeIf(task -> task.getId() == id);
+        if (id == null){
+            throw new IllegalArgumentException("Id cant be NULL.");
+        }
+        boolean removed = taskList.removeIf(task -> task.getId() == id);
+        if (!removed){
+            throw new TaskNotFoundException(id);
+        }
     }
 }
+
