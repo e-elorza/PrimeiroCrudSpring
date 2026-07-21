@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 @Service
@@ -32,7 +33,7 @@ public class CrudService {
             throw new IllegalArgumentException("Id cant be NULL.");
         }
         return taskList.stream()
-                .filter(task -> task.getId() == id)
+                .filter(task -> Objects.equals(task.getId(), id))
                 .findFirst()
                 .orElseThrow(() -> new TaskNotFoundException(id));
     }
@@ -42,7 +43,7 @@ public class CrudService {
             throw new IllegalArgumentException("Id cant be NULL.");
         }
         Task oldTask = taskList.stream()
-                .filter(t -> t.getId() == id)
+                .filter(t -> Objects.equals(t.getId(), id))
                 .findFirst()
                 .orElseThrow(() -> new TaskNotFoundException(id));
 
@@ -54,7 +55,7 @@ public class CrudService {
         if (id == null){
             throw new IllegalArgumentException("Id cant be NULL.");
         }
-        boolean removed = taskList.removeIf(task -> task.getId() == id);
+        boolean removed = taskList.removeIf(task -> Objects.equals(task.getId(), id));
         if (!removed){
             throw new TaskNotFoundException(id);
         }
