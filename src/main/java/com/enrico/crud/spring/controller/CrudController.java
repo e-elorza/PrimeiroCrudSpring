@@ -1,7 +1,7 @@
 package com.enrico.crud.spring.controller;
 
 import com.enrico.crud.spring.entity.Task;
-import com.enrico.crud.spring.services.CrudService;
+import com.enrico.crud.spring.service.CrudService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

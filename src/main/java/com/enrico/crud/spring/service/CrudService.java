@@ -1,4 +1,4 @@
-package com.enrico.crud.spring.services;
+package com.enrico.crud.spring.service;
 
 import com.enrico.crud.spring.entity.Task;
 import com.enrico.crud.spring.exception.TaskNotFoundException;
