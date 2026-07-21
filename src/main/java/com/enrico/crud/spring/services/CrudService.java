@@ -11,7 +11,7 @@ import java.util.Optional;
 public class CrudService {
 
 
-    public List<Task> taskList = new ArrayList<>();
+    private List<Task> taskList = new ArrayList<>();
 
 
     public void addTask(Task task){
@@ -31,10 +31,10 @@ public class CrudService {
     }
 
     public void updateTask(long id, Task task){
-        for (Task OldTask : taskList){
-            if (OldTask.getId() == 1){
-                OldTask.setTitle(task.getTitle());
-                OldTask.setDescription(task.getDescription());
+        for (Task oldTask : taskList){
+            if (oldTask.getId() == id){
+                oldTask.setTitle(task.getTitle());
+                oldTask.setDescription(task.getDescription());
             }
         }
     }
