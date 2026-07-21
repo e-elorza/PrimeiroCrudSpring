@@ -1,0 +1,36 @@
+package com.enrico.crud.spring.services;
+
+import com.enrico.crud.spring.entity.Task;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class CrudService {
+
+
+    public List<Task> taskList = new ArrayList<>();
+
+
+    public void addTask(Task task){
+        taskList.add(task);
+    }
+
+
+    public List<Task> getAllTasks(){
+        return taskList;
+    }
+
+
+    public Optional<Task> getTaskById( long id){
+        return taskList.stream()
+                .filter(task -> task.getId() == id)
+                .findFirst();
+    }
+
+    public void deleteTask( long id){
+        taskList.removeIf(task -> task.getId() == id);
+    }
+}
