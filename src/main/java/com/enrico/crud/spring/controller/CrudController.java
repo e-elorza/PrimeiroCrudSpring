@@ -27,12 +27,17 @@ public class CrudController {
         return crudService.getAllTasks();
     }
 
-    @GetMapping("tasks/{id}")
+    @GetMapping("/tasks/{id}")
     public Optional<Task> getTaskById(@PathVariable long id){
         return crudService.getTaskById(id);
     }
 
-    @DeleteMapping("tasks/{id}")
+    @PutMapping("/tasks/{id}")
+    public void updateTask(@PathVariable long id, @RequestBody Task task){
+        crudService.updateTask(id, task);
+    }
+
+    @DeleteMapping("/tasks/{id}")
     public void deleteTask(@PathVariable long id){
         crudService.deleteTask(id);
     }

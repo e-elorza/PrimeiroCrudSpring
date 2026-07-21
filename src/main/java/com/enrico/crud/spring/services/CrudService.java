@@ -30,6 +30,15 @@ public class CrudService {
                 .findFirst();
     }
 
+    public void updateTask(long id, Task task){
+        for (Task OldTask : taskList){
+            if (OldTask.getId() == 1){
+                OldTask.setTitle(task.getTitle());
+                OldTask.setDescription(task.getDescription());
+            }
+        }
+    }
+
     public void deleteTask( long id){
         taskList.removeIf(task -> task.getId() == id);
     }
