@@ -2,10 +2,10 @@ package com.enrico.crud.spring.controller;
 
 import com.enrico.crud.spring.entity.Task;
 import com.enrico.crud.spring.services.CrudService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class CrudController {
@@ -28,8 +28,14 @@ public class CrudController {
     }
 
     @GetMapping("/tasks/{id}")
-    public Optional<Task> getTaskById(@PathVariable Long id) throws Exception {
-        return crudService.getTaskById(id);
+    public ResponseEntity<Task> getTaskById(@PathVariable Long id) {
+        try {
+            return crudService.getTaskById(id)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.notFound().build());
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @PutMapping("/tasks/{id}")
